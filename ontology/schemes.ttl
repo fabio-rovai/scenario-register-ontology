@@ -1,0 +1,219 @@
+@prefix scen: <https://gov.tesseract.academy/def/scenario#> .
+@prefix scheme: <https://gov.tesseract.academy/def/scenario/scheme#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix owl:  <http://www.w3.org/2002/07/owl#> .
+@prefix rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+@prefix sh:   <http://www.w3.org/ns/shacl#> .
+@prefix dct:  <http://purl.org/dc/terms/> .
+
+# Common taxonomy: one SKOS scheme per orthogonal axis.
+
+scheme:AmbientLight a skos:ConceptScheme ; skos:prefLabel "AmbientLight (common)" .
+scen:Daylight a skos:Concept ; skos:inScheme scheme:AmbientLight ; skos:prefLabel "Daylight" .
+scen:Twilight a skos:Concept ; skos:inScheme scheme:AmbientLight ; skos:prefLabel "Twilight" .
+scen:DarknessStreetlightsLit a skos:Concept ; skos:inScheme scheme:AmbientLight ; skos:prefLabel "DarknessStreetlightsLit" .
+scen:DarknessStreetlightsUnlit a skos:Concept ; skos:inScheme scheme:AmbientLight ; skos:prefLabel "DarknessStreetlightsUnlit" .
+scen:DarknessNoStreetlights a skos:Concept ; skos:inScheme scheme:AmbientLight ; skos:prefLabel "DarknessNoStreetlights" .
+scen:DarknessLightingUnknown a skos:Concept ; skos:inScheme scheme:AmbientLight ; skos:prefLabel "DarknessLightingUnknown" .
+scheme:Precipitation a skos:ConceptScheme ; skos:prefLabel "Precipitation (common)" .
+scen:NoPrecipitation a skos:Concept ; skos:inScheme scheme:Precipitation ; skos:prefLabel "NoPrecipitation" .
+scen:Rain a skos:Concept ; skos:inScheme scheme:Precipitation ; skos:prefLabel "Rain" .
+scen:Snow a skos:Concept ; skos:inScheme scheme:Precipitation ; skos:prefLabel "Snow" .
+scen:Hail a skos:Concept ; skos:inScheme scheme:Precipitation ; skos:prefLabel "Hail" .
+scheme:Wind a skos:ConceptScheme ; skos:prefLabel "Wind (common)" .
+scen:CalmOrModerateWind a skos:Concept ; skos:inScheme scheme:Wind ; skos:prefLabel "CalmOrModerateWind" .
+scen:HighWind a skos:Concept ; skos:inScheme scheme:Wind ; skos:prefLabel "HighWind" .
+scheme:VisibilityObscurant a skos:ConceptScheme ; skos:prefLabel "VisibilityObscurant (common)" .
+scen:NoObscurant a skos:Concept ; skos:inScheme scheme:VisibilityObscurant ; skos:prefLabel "NoObscurant" .
+scen:FogOrMist a skos:Concept ; skos:inScheme scheme:VisibilityObscurant ; skos:prefLabel "FogOrMist" .
+scen:SmokeOrOther a skos:Concept ; skos:inScheme scheme:VisibilityObscurant ; skos:prefLabel "SmokeOrOther" .
+scheme:Glare a skos:ConceptScheme ; skos:prefLabel "Glare (common)" .
+scen:NoGlare a skos:Concept ; skos:inScheme scheme:Glare ; skos:prefLabel "NoGlare" .
+scen:DazzlingLight a skos:Concept ; skos:inScheme scheme:Glare ; skos:prefLabel "DazzlingLight" .
+scheme:CloudCover a skos:ConceptScheme ; skos:prefLabel "CloudCover (common)" .
+scen:CloudCoverNotRecorded a skos:Concept ; skos:inScheme scheme:CloudCover ; skos:prefLabel "CloudCoverNotRecorded" .
+scen:Overcast a skos:Concept ; skos:inScheme scheme:CloudCover ; skos:prefLabel "Overcast" .
+scheme:SurfaceState a skos:ConceptScheme ; skos:prefLabel "SurfaceState (common)" .
+scen:Dry a skos:Concept ; skos:inScheme scheme:SurfaceState ; skos:prefLabel "Dry" .
+scen:WetOrDamp a skos:Concept ; skos:inScheme scheme:SurfaceState ; skos:prefLabel "WetOrDamp" .
+scen:SnowOnSurface a skos:Concept ; skos:inScheme scheme:SurfaceState ; skos:prefLabel "SnowOnSurface" .
+scen:FrostOrIce a skos:Concept ; skos:inScheme scheme:SurfaceState ; skos:prefLabel "FrostOrIce" .
+scen:Flood a skos:Concept ; skos:inScheme scheme:SurfaceState ; skos:prefLabel "Flood" .
+scheme:SurfaceContaminant a skos:ConceptScheme ; skos:prefLabel "SurfaceContaminant (common)" .
+scen:NoContaminant a skos:Concept ; skos:inScheme scheme:SurfaceContaminant ; skos:prefLabel "NoContaminant" .
+scen:OilOrDiesel a skos:Concept ; skos:inScheme scheme:SurfaceContaminant ; skos:prefLabel "OilOrDiesel" .
+scen:Mud a skos:Concept ; skos:inScheme scheme:SurfaceContaminant ; skos:prefLabel "Mud" .
+scen:LooseDebris a skos:Concept ; skos:inScheme scheme:SurfaceContaminant ; skos:prefLabel "LooseDebris" .
+scen:SurfaceClean a skos:Concept ; skos:inScheme scheme:SurfaceContaminant ; skos:prefLabel "SurfaceClean" .
+
+# National coding schemes, each declaring its OWN codes and version.
+
+scen:GB_DfT a scen:SourceRegister ; rdfs:label "GB-DfT" .
+scheme:stats19-2024 a scen:CodingScheme, skos:ConceptScheme ; skos:prefLabel "stats19-2024" ; scen:assertedBy scen:GB_DfT ; owl:versionInfo "2024" .
+scheme:stats19-2024-light_conditions--1 a skos:Concept ; skos:inScheme scheme:stats19-2024 ; skos:notation "-1" ; scen:nativeCode "-1" ; skos:prefLabel "light_conditions -1" ; scen:isAtomicCode true .
+scheme:stats19-2024-light_conditions-1 a skos:Concept ; skos:inScheme scheme:stats19-2024 ; skos:notation "1" ; scen:nativeCode "1" ; skos:prefLabel "light_conditions 1" ; scen:isAtomicCode true .
+scheme:stats19-2024-light_conditions-1 skos:closeMatch scen:Daylight .
+scheme:mapping-stats19-2024-light_conditions-1-AmbientLight-Daylight-2026-08-25 a scen:MappingAssertion ; scen:underScheme scheme:stats19-2024 ; scen:nativeCode "1" ; scen:aboutDimension scen:AmbientLight ; scen:mapsToConcept scen:Daylight ; scen:matchKind "close" ; scen:observationDate "2026-08-25"^^xsd:date .
+scheme:stats19-2024-light_conditions-4 a skos:Concept ; skos:inScheme scheme:stats19-2024 ; skos:notation "4" ; scen:nativeCode "4" ; skos:prefLabel "light_conditions 4" ; scen:isAtomicCode true .
+scheme:stats19-2024-light_conditions-4 skos:closeMatch scen:DarknessStreetlightsLit .
+scheme:mapping-stats19-2024-light_conditions-4-AmbientLight-DarknessStreetlightsLit-2026-08-25 a scen:MappingAssertion ; scen:underScheme scheme:stats19-2024 ; scen:nativeCode "4" ; scen:aboutDimension scen:AmbientLight ; scen:mapsToConcept scen:DarknessStreetlightsLit ; scen:matchKind "close" ; scen:observationDate "2026-08-25"^^xsd:date .
+scheme:stats19-2024-light_conditions-5 a skos:Concept ; skos:inScheme scheme:stats19-2024 ; skos:notation "5" ; scen:nativeCode "5" ; skos:prefLabel "light_conditions 5" ; scen:isAtomicCode true .
+scheme:stats19-2024-light_conditions-5 skos:closeMatch scen:DarknessStreetlightsUnlit .
+scheme:mapping-stats19-2024-light_conditions-5-AmbientLight-DarknessStreetlightsUnlit-2026-08-25 a scen:MappingAssertion ; scen:underScheme scheme:stats19-2024 ; scen:nativeCode "5" ; scen:aboutDimension scen:AmbientLight ; scen:mapsToConcept scen:DarknessStreetlightsUnlit ; scen:matchKind "close" ; scen:observationDate "2026-08-25"^^xsd:date .
+scheme:stats19-2024-light_conditions-6 a skos:Concept ; skos:inScheme scheme:stats19-2024 ; skos:notation "6" ; scen:nativeCode "6" ; skos:prefLabel "light_conditions 6" ; scen:isAtomicCode true .
+scheme:stats19-2024-light_conditions-6 skos:closeMatch scen:DarknessNoStreetlights .
+scheme:mapping-stats19-2024-light_conditions-6-AmbientLight-DarknessNoStreetlights-2026-08-25 a scen:MappingAssertion ; scen:underScheme scheme:stats19-2024 ; scen:nativeCode "6" ; scen:aboutDimension scen:AmbientLight ; scen:mapsToConcept scen:DarknessNoStreetlights ; scen:matchKind "close" ; scen:observationDate "2026-08-25"^^xsd:date .
+scheme:stats19-2024-light_conditions-7 a skos:Concept ; skos:inScheme scheme:stats19-2024 ; skos:notation "7" ; scen:nativeCode "7" ; skos:prefLabel "light_conditions 7" ; scen:isAtomicCode true .
+scheme:stats19-2024-light_conditions-7 skos:closeMatch scen:DarknessLightingUnknown .
+scheme:mapping-stats19-2024-light_conditions-7-AmbientLight-DarknessLightingUnknown-2026-08-25 a scen:MappingAssertion ; scen:underScheme scheme:stats19-2024 ; scen:nativeCode "7" ; scen:aboutDimension scen:AmbientLight ; scen:mapsToConcept scen:DarknessLightingUnknown ; scen:matchKind "close" ; scen:observationDate "2026-08-25"^^xsd:date .
+scheme:stats19-2024-weather_conditions--1 a skos:Concept ; skos:inScheme scheme:stats19-2024 ; skos:notation "-1" ; scen:nativeCode "-1" ; skos:prefLabel "weather_conditions -1" ; scen:isAtomicCode true .
+scheme:stats19-2024-weather_conditions-1 a skos:Concept ; skos:inScheme scheme:stats19-2024 ; skos:notation "1" ; scen:nativeCode "1" ; skos:prefLabel "weather_conditions 1" ; scen:isAtomicCode true .
+scheme:stats19-2024-weather_conditions-1 skos:closeMatch scen:NoPrecipitation .
+scheme:mapping-stats19-2024-weather_conditions-1-Precipitation-NoPrecipitation-2026-08-25 a scen:MappingAssertion ; scen:underScheme scheme:stats19-2024 ; scen:nativeCode "1" ; scen:aboutDimension scen:Precipitation ; scen:mapsToConcept scen:NoPrecipitation ; scen:matchKind "close" ; scen:observationDate "2026-08-25"^^xsd:date .
+scheme:stats19-2024-weather_conditions-1 skos:closeMatch scen:CalmOrModerateWind .
+scheme:mapping-stats19-2024-weather_conditions-1-Wind-CalmOrModerateWind-2026-08-25 a scen:MappingAssertion ; scen:underScheme scheme:stats19-2024 ; scen:nativeCode "1" ; scen:aboutDimension scen:Wind ; scen:mapsToConcept scen:CalmOrModerateWind ; scen:matchKind "close" ; scen:observationDate "2026-08-25"^^xsd:date .
+scheme:stats19-2024-weather_conditions-2 a skos:Concept ; skos:inScheme scheme:stats19-2024 ; skos:notation "2" ; scen:nativeCode "2" ; skos:prefLabel "weather_conditions 2" ; scen:isAtomicCode true .
+scheme:stats19-2024-weather_conditions-2 skos:closeMatch scen:Rain .
+scheme:mapping-stats19-2024-weather_conditions-2-Precipitation-Rain-2026-08-25 a scen:MappingAssertion ; scen:underScheme scheme:stats19-2024 ; scen:nativeCode "2" ; scen:aboutDimension scen:Precipitation ; scen:mapsToConcept scen:Rain ; scen:matchKind "close" ; scen:observationDate "2026-08-25"^^xsd:date .
+scheme:stats19-2024-weather_conditions-2 skos:closeMatch scen:CalmOrModerateWind .
+scheme:mapping-stats19-2024-weather_conditions-2-Wind-CalmOrModerateWind-2026-08-25 a scen:MappingAssertion ; scen:underScheme scheme:stats19-2024 ; scen:nativeCode "2" ; scen:aboutDimension scen:Wind ; scen:mapsToConcept scen:CalmOrModerateWind ; scen:matchKind "close" ; scen:observationDate "2026-08-25"^^xsd:date .
+scheme:stats19-2024-weather_conditions-3 a skos:Concept ; skos:inScheme scheme:stats19-2024 ; skos:notation "3" ; scen:nativeCode "3" ; skos:prefLabel "weather_conditions 3" ; scen:isAtomicCode true .
+scheme:stats19-2024-weather_conditions-3 skos:closeMatch scen:Snow .
+scheme:mapping-stats19-2024-weather_conditions-3-Precipitation-Snow-2026-08-25 a scen:MappingAssertion ; scen:underScheme scheme:stats19-2024 ; scen:nativeCode "3" ; scen:aboutDimension scen:Precipitation ; scen:mapsToConcept scen:Snow ; scen:matchKind "close" ; scen:observationDate "2026-08-25"^^xsd:date .
+scheme:stats19-2024-weather_conditions-3 skos:closeMatch scen:CalmOrModerateWind .
+scheme:mapping-stats19-2024-weather_conditions-3-Wind-CalmOrModerateWind-2026-08-25 a scen:MappingAssertion ; scen:underScheme scheme:stats19-2024 ; scen:nativeCode "3" ; scen:aboutDimension scen:Wind ; scen:mapsToConcept scen:CalmOrModerateWind ; scen:matchKind "close" ; scen:observationDate "2026-08-25"^^xsd:date .
+scheme:stats19-2024-weather_conditions-4 a skos:Concept ; skos:inScheme scheme:stats19-2024 ; skos:notation "4" ; scen:nativeCode "4" ; skos:prefLabel "weather_conditions 4" ; scen:isAtomicCode true .
+scheme:stats19-2024-weather_conditions-4 skos:closeMatch scen:NoPrecipitation .
+scheme:mapping-stats19-2024-weather_conditions-4-Precipitation-NoPrecipitation-2026-08-25 a scen:MappingAssertion ; scen:underScheme scheme:stats19-2024 ; scen:nativeCode "4" ; scen:aboutDimension scen:Precipitation ; scen:mapsToConcept scen:NoPrecipitation ; scen:matchKind "close" ; scen:observationDate "2026-08-25"^^xsd:date .
+scheme:stats19-2024-weather_conditions-4 skos:closeMatch scen:HighWind .
+scheme:mapping-stats19-2024-weather_conditions-4-Wind-HighWind-2026-08-25 a scen:MappingAssertion ; scen:underScheme scheme:stats19-2024 ; scen:nativeCode "4" ; scen:aboutDimension scen:Wind ; scen:mapsToConcept scen:HighWind ; scen:matchKind "close" ; scen:observationDate "2026-08-25"^^xsd:date .
+scheme:stats19-2024-weather_conditions-5 a skos:Concept ; skos:inScheme scheme:stats19-2024 ; skos:notation "5" ; scen:nativeCode "5" ; skos:prefLabel "weather_conditions 5" ; scen:isAtomicCode true .
+scheme:stats19-2024-weather_conditions-5 skos:closeMatch scen:Rain .
+scheme:mapping-stats19-2024-weather_conditions-5-Precipitation-Rain-2026-08-25 a scen:MappingAssertion ; scen:underScheme scheme:stats19-2024 ; scen:nativeCode "5" ; scen:aboutDimension scen:Precipitation ; scen:mapsToConcept scen:Rain ; scen:matchKind "close" ; scen:observationDate "2026-08-25"^^xsd:date .
+scheme:stats19-2024-weather_conditions-5 skos:closeMatch scen:HighWind .
+scheme:mapping-stats19-2024-weather_conditions-5-Wind-HighWind-2026-08-25 a scen:MappingAssertion ; scen:underScheme scheme:stats19-2024 ; scen:nativeCode "5" ; scen:aboutDimension scen:Wind ; scen:mapsToConcept scen:HighWind ; scen:matchKind "close" ; scen:observationDate "2026-08-25"^^xsd:date .
+scheme:stats19-2024-weather_conditions-6 a skos:Concept ; skos:inScheme scheme:stats19-2024 ; skos:notation "6" ; scen:nativeCode "6" ; skos:prefLabel "weather_conditions 6" ; scen:isAtomicCode true .
+scheme:stats19-2024-weather_conditions-6 skos:closeMatch scen:Snow .
+scheme:mapping-stats19-2024-weather_conditions-6-Precipitation-Snow-2026-08-25 a scen:MappingAssertion ; scen:underScheme scheme:stats19-2024 ; scen:nativeCode "6" ; scen:aboutDimension scen:Precipitation ; scen:mapsToConcept scen:Snow ; scen:matchKind "close" ; scen:observationDate "2026-08-25"^^xsd:date .
+scheme:stats19-2024-weather_conditions-6 skos:closeMatch scen:HighWind .
+scheme:mapping-stats19-2024-weather_conditions-6-Wind-HighWind-2026-08-25 a scen:MappingAssertion ; scen:underScheme scheme:stats19-2024 ; scen:nativeCode "6" ; scen:aboutDimension scen:Wind ; scen:mapsToConcept scen:HighWind ; scen:matchKind "close" ; scen:observationDate "2026-08-25"^^xsd:date .
+scheme:stats19-2024-weather_conditions-7 a skos:Concept ; skos:inScheme scheme:stats19-2024 ; skos:notation "7" ; scen:nativeCode "7" ; skos:prefLabel "weather_conditions 7" ; scen:isAtomicCode true .
+scheme:stats19-2024-weather_conditions-7 skos:closeMatch scen:FogOrMist .
+scheme:mapping-stats19-2024-weather_conditions-7-VisibilityObscurant-FogOrMist-2026-08-25 a scen:MappingAssertion ; scen:underScheme scheme:stats19-2024 ; scen:nativeCode "7" ; scen:aboutDimension scen:VisibilityObscurant ; scen:mapsToConcept scen:FogOrMist ; scen:matchKind "close" ; scen:observationDate "2026-08-25"^^xsd:date .
+scheme:stats19-2024-weather_conditions-8 a skos:Concept ; skos:inScheme scheme:stats19-2024 ; skos:notation "8" ; scen:nativeCode "8" ; skos:prefLabel "weather_conditions 8" ; scen:isAtomicCode true .
+scheme:stats19-2024-weather_conditions-8 skos:broadMatch scen:SmokeOrOther .
+scheme:mapping-stats19-2024-weather_conditions-8-VisibilityObscurant-SmokeOrOther-2026-08-25 a scen:MappingAssertion ; scen:underScheme scheme:stats19-2024 ; scen:nativeCode "8" ; scen:aboutDimension scen:VisibilityObscurant ; scen:mapsToConcept scen:SmokeOrOther ; scen:matchKind "broad" ; scen:observationDate "2026-08-25"^^xsd:date .
+scheme:stats19-2024-weather_conditions-9 a skos:Concept ; skos:inScheme scheme:stats19-2024 ; skos:notation "9" ; scen:nativeCode "9" ; skos:prefLabel "weather_conditions 9" ; scen:isAtomicCode true .
+scheme:stats19-2024-road_surface_conditions--1 a skos:Concept ; skos:inScheme scheme:stats19-2024 ; skos:notation "-1" ; scen:nativeCode "-1" ; skos:prefLabel "road_surface_conditions -1" ; scen:isAtomicCode true .
+scheme:stats19-2024-road_surface_conditions-1 a skos:Concept ; skos:inScheme scheme:stats19-2024 ; skos:notation "1" ; scen:nativeCode "1" ; skos:prefLabel "road_surface_conditions 1" ; scen:isAtomicCode true .
+scheme:stats19-2024-road_surface_conditions-1 skos:closeMatch scen:Dry .
+scheme:mapping-stats19-2024-road_surface_conditions-1-SurfaceState-Dry-2026-08-25 a scen:MappingAssertion ; scen:underScheme scheme:stats19-2024 ; scen:nativeCode "1" ; scen:aboutDimension scen:SurfaceState ; scen:mapsToConcept scen:Dry ; scen:matchKind "close" ; scen:observationDate "2026-08-25"^^xsd:date .
+scheme:stats19-2024-road_surface_conditions-2 a skos:Concept ; skos:inScheme scheme:stats19-2024 ; skos:notation "2" ; scen:nativeCode "2" ; skos:prefLabel "road_surface_conditions 2" ; scen:isAtomicCode true .
+scheme:stats19-2024-road_surface_conditions-2 skos:closeMatch scen:WetOrDamp .
+scheme:mapping-stats19-2024-road_surface_conditions-2-SurfaceState-WetOrDamp-2026-08-25 a scen:MappingAssertion ; scen:underScheme scheme:stats19-2024 ; scen:nativeCode "2" ; scen:aboutDimension scen:SurfaceState ; scen:mapsToConcept scen:WetOrDamp ; scen:matchKind "close" ; scen:observationDate "2026-08-25"^^xsd:date .
+scheme:stats19-2024-road_surface_conditions-3 a skos:Concept ; skos:inScheme scheme:stats19-2024 ; skos:notation "3" ; scen:nativeCode "3" ; skos:prefLabel "road_surface_conditions 3" ; scen:isAtomicCode true .
+scheme:stats19-2024-road_surface_conditions-3 skos:closeMatch scen:SnowOnSurface .
+scheme:mapping-stats19-2024-road_surface_conditions-3-SurfaceState-SnowOnSurface-2026-08-25 a scen:MappingAssertion ; scen:underScheme scheme:stats19-2024 ; scen:nativeCode "3" ; scen:aboutDimension scen:SurfaceState ; scen:mapsToConcept scen:SnowOnSurface ; scen:matchKind "close" ; scen:observationDate "2026-08-25"^^xsd:date .
+scheme:stats19-2024-road_surface_conditions-4 a skos:Concept ; skos:inScheme scheme:stats19-2024 ; skos:notation "4" ; scen:nativeCode "4" ; skos:prefLabel "road_surface_conditions 4" ; scen:isAtomicCode true .
+scheme:stats19-2024-road_surface_conditions-4 skos:closeMatch scen:FrostOrIce .
+scheme:mapping-stats19-2024-road_surface_conditions-4-SurfaceState-FrostOrIce-2026-08-25 a scen:MappingAssertion ; scen:underScheme scheme:stats19-2024 ; scen:nativeCode "4" ; scen:aboutDimension scen:SurfaceState ; scen:mapsToConcept scen:FrostOrIce ; scen:matchKind "close" ; scen:observationDate "2026-08-25"^^xsd:date .
+scheme:stats19-2024-road_surface_conditions-5 a skos:Concept ; skos:inScheme scheme:stats19-2024 ; skos:notation "5" ; scen:nativeCode "5" ; skos:prefLabel "road_surface_conditions 5" ; scen:isAtomicCode true .
+scheme:stats19-2024-road_surface_conditions-5 skos:closeMatch scen:Flood .
+scheme:mapping-stats19-2024-road_surface_conditions-5-SurfaceState-Flood-2026-08-25 a scen:MappingAssertion ; scen:underScheme scheme:stats19-2024 ; scen:nativeCode "5" ; scen:aboutDimension scen:SurfaceState ; scen:mapsToConcept scen:Flood ; scen:matchKind "close" ; scen:observationDate "2026-08-25"^^xsd:date .
+scheme:stats19-2024-road_surface_conditions-9 a skos:Concept ; skos:inScheme scheme:stats19-2024 ; skos:notation "9" ; scen:nativeCode "9" ; skos:prefLabel "road_surface_conditions 9" ; scen:isAtomicCode true .
+scen:FR_MI a scen:SourceRegister ; rdfs:label "FR-MI" .
+scheme:baac-2024 a scen:CodingScheme, skos:ConceptScheme ; skos:prefLabel "baac-2024" ; scen:assertedBy scen:FR_MI ; owl:versionInfo "2024" .
+scheme:baac-2024-lum-1 a skos:Concept ; skos:inScheme scheme:baac-2024 ; skos:notation "1" ; scen:nativeCode "1" ; skos:prefLabel "lum 1" ; scen:isAtomicCode true .
+scheme:baac-2024-lum-1 skos:closeMatch scen:Daylight .
+scheme:mapping-baac-2024-lum-1-AmbientLight-Daylight-2026-08-25 a scen:MappingAssertion ; scen:underScheme scheme:baac-2024 ; scen:nativeCode "1" ; scen:aboutDimension scen:AmbientLight ; scen:mapsToConcept scen:Daylight ; scen:matchKind "close" ; scen:observationDate "2026-08-25"^^xsd:date .
+scheme:baac-2024-lum-2 a skos:Concept ; skos:inScheme scheme:baac-2024 ; skos:notation "2" ; scen:nativeCode "2" ; skos:prefLabel "lum 2" ; scen:isAtomicCode true .
+scheme:baac-2024-lum-2 skos:closeMatch scen:Twilight .
+scheme:mapping-baac-2024-lum-2-AmbientLight-Twilight-2026-08-25 a scen:MappingAssertion ; scen:underScheme scheme:baac-2024 ; scen:nativeCode "2" ; scen:aboutDimension scen:AmbientLight ; scen:mapsToConcept scen:Twilight ; scen:matchKind "close" ; scen:observationDate "2026-08-25"^^xsd:date .
+scheme:baac-2024-lum-3 a skos:Concept ; skos:inScheme scheme:baac-2024 ; skos:notation "3" ; scen:nativeCode "3" ; skos:prefLabel "lum 3" ; scen:isAtomicCode true .
+scheme:baac-2024-lum-3 skos:closeMatch scen:DarknessNoStreetlights .
+scheme:mapping-baac-2024-lum-3-AmbientLight-DarknessNoStreetlights-2026-08-25 a scen:MappingAssertion ; scen:underScheme scheme:baac-2024 ; scen:nativeCode "3" ; scen:aboutDimension scen:AmbientLight ; scen:mapsToConcept scen:DarknessNoStreetlights ; scen:matchKind "close" ; scen:observationDate "2026-08-25"^^xsd:date .
+scheme:baac-2024-lum-4 a skos:Concept ; skos:inScheme scheme:baac-2024 ; skos:notation "4" ; scen:nativeCode "4" ; skos:prefLabel "lum 4" ; scen:isAtomicCode true .
+scheme:baac-2024-lum-4 skos:closeMatch scen:DarknessStreetlightsUnlit .
+scheme:mapping-baac-2024-lum-4-AmbientLight-DarknessStreetlightsUnlit-2026-08-25 a scen:MappingAssertion ; scen:underScheme scheme:baac-2024 ; scen:nativeCode "4" ; scen:aboutDimension scen:AmbientLight ; scen:mapsToConcept scen:DarknessStreetlightsUnlit ; scen:matchKind "close" ; scen:observationDate "2026-08-25"^^xsd:date .
+scheme:baac-2024-lum-5 a skos:Concept ; skos:inScheme scheme:baac-2024 ; skos:notation "5" ; scen:nativeCode "5" ; skos:prefLabel "lum 5" ; scen:isAtomicCode true .
+scheme:baac-2024-lum-5 skos:closeMatch scen:DarknessStreetlightsLit .
+scheme:mapping-baac-2024-lum-5-AmbientLight-DarknessStreetlightsLit-2026-08-25 a scen:MappingAssertion ; scen:underScheme scheme:baac-2024 ; scen:nativeCode "5" ; scen:aboutDimension scen:AmbientLight ; scen:mapsToConcept scen:DarknessStreetlightsLit ; scen:matchKind "close" ; scen:observationDate "2026-08-25"^^xsd:date .
+scheme:baac-2024-atm-1 a skos:Concept ; skos:inScheme scheme:baac-2024 ; skos:notation "1" ; scen:nativeCode "1" ; skos:prefLabel "atm 1" ; scen:isAtomicCode true .
+scheme:baac-2024-atm-1 skos:closeMatch scen:NoPrecipitation .
+scheme:mapping-baac-2024-atm-1-Precipitation-NoPrecipitation-2026-08-25 a scen:MappingAssertion ; scen:underScheme scheme:baac-2024 ; scen:nativeCode "1" ; scen:aboutDimension scen:Precipitation ; scen:mapsToConcept scen:NoPrecipitation ; scen:matchKind "close" ; scen:observationDate "2026-08-25"^^xsd:date .
+scheme:baac-2024-atm-2 a skos:Concept ; skos:inScheme scheme:baac-2024 ; skos:notation "2" ; scen:nativeCode "2" ; skos:prefLabel "atm 2" ; scen:isAtomicCode true .
+scheme:baac-2024-atm-2 skos:narrowMatch scen:Rain .
+scheme:mapping-baac-2024-atm-2-Precipitation-Rain-2026-08-25 a scen:MappingAssertion ; scen:underScheme scheme:baac-2024 ; scen:nativeCode "2" ; scen:aboutDimension scen:Precipitation ; scen:mapsToConcept scen:Rain ; scen:matchKind "narrow" ; scen:observationDate "2026-08-25"^^xsd:date .
+scheme:baac-2024-atm-3 a skos:Concept ; skos:inScheme scheme:baac-2024 ; skos:notation "3" ; scen:nativeCode "3" ; skos:prefLabel "atm 3" ; scen:isAtomicCode true .
+scheme:baac-2024-atm-3 skos:narrowMatch scen:Rain .
+scheme:mapping-baac-2024-atm-3-Precipitation-Rain-2026-08-25 a scen:MappingAssertion ; scen:underScheme scheme:baac-2024 ; scen:nativeCode "3" ; scen:aboutDimension scen:Precipitation ; scen:mapsToConcept scen:Rain ; scen:matchKind "narrow" ; scen:observationDate "2026-08-25"^^xsd:date .
+scheme:baac-2024-atm-4 a skos:Concept ; skos:inScheme scheme:baac-2024 ; skos:notation "4" ; scen:nativeCode "4" ; skos:prefLabel "atm 4" ; scen:isAtomicCode true .
+scheme:baac-2024-atm-4 skos:broadMatch scen:Snow .
+scheme:mapping-baac-2024-atm-4-Precipitation-Snow-2026-08-25 a scen:MappingAssertion ; scen:underScheme scheme:baac-2024 ; scen:nativeCode "4" ; scen:aboutDimension scen:Precipitation ; scen:mapsToConcept scen:Snow ; scen:matchKind "broad" ; scen:observationDate "2026-08-25"^^xsd:date .
+scheme:baac-2024-atm-4 skos:broadMatch scen:Hail .
+scheme:mapping-baac-2024-atm-4-Precipitation-Hail-2026-08-25 a scen:MappingAssertion ; scen:underScheme scheme:baac-2024 ; scen:nativeCode "4" ; scen:aboutDimension scen:Precipitation ; scen:mapsToConcept scen:Hail ; scen:matchKind "broad" ; scen:observationDate "2026-08-25"^^xsd:date .
+scheme:baac-2024-atm-5 a skos:Concept ; skos:inScheme scheme:baac-2024 ; skos:notation "5" ; scen:nativeCode "5" ; skos:prefLabel "atm 5" ; scen:isAtomicCode true .
+scheme:baac-2024-atm-5 skos:broadMatch scen:FogOrMist .
+scheme:mapping-baac-2024-atm-5-VisibilityObscurant-FogOrMist-2026-08-25 a scen:MappingAssertion ; scen:underScheme scheme:baac-2024 ; scen:nativeCode "5" ; scen:aboutDimension scen:VisibilityObscurant ; scen:mapsToConcept scen:FogOrMist ; scen:matchKind "broad" ; scen:observationDate "2026-08-25"^^xsd:date .
+scheme:baac-2024-atm-5 skos:broadMatch scen:SmokeOrOther .
+scheme:mapping-baac-2024-atm-5-VisibilityObscurant-SmokeOrOther-2026-08-25 a scen:MappingAssertion ; scen:underScheme scheme:baac-2024 ; scen:nativeCode "5" ; scen:aboutDimension scen:VisibilityObscurant ; scen:mapsToConcept scen:SmokeOrOther ; scen:matchKind "broad" ; scen:observationDate "2026-08-25"^^xsd:date .
+scheme:baac-2024-atm-6 a skos:Concept ; skos:inScheme scheme:baac-2024 ; skos:notation "6" ; scen:nativeCode "6" ; skos:prefLabel "atm 6" ; scen:isAtomicCode true .
+scheme:baac-2024-atm-6 skos:closeMatch scen:HighWind .
+scheme:mapping-baac-2024-atm-6-Wind-HighWind-2026-08-25 a scen:MappingAssertion ; scen:underScheme scheme:baac-2024 ; scen:nativeCode "6" ; scen:aboutDimension scen:Wind ; scen:mapsToConcept scen:HighWind ; scen:matchKind "close" ; scen:observationDate "2026-08-25"^^xsd:date .
+scheme:baac-2024-atm-7 a skos:Concept ; skos:inScheme scheme:baac-2024 ; skos:notation "7" ; scen:nativeCode "7" ; skos:prefLabel "atm 7" ; scen:isAtomicCode true .
+scheme:baac-2024-atm-7 skos:closeMatch scen:DazzlingLight .
+scheme:mapping-baac-2024-atm-7-Glare-DazzlingLight-2026-08-25 a scen:MappingAssertion ; scen:underScheme scheme:baac-2024 ; scen:nativeCode "7" ; scen:aboutDimension scen:Glare ; scen:mapsToConcept scen:DazzlingLight ; scen:matchKind "close" ; scen:observationDate "2026-08-25"^^xsd:date .
+scheme:baac-2024-atm-8 a skos:Concept ; skos:inScheme scheme:baac-2024 ; skos:notation "8" ; scen:nativeCode "8" ; skos:prefLabel "atm 8" ; scen:isAtomicCode true .
+scheme:baac-2024-atm-8 skos:closeMatch scen:Overcast .
+scheme:mapping-baac-2024-atm-8-CloudCover-Overcast-2026-08-25 a scen:MappingAssertion ; scen:underScheme scheme:baac-2024 ; scen:nativeCode "8" ; scen:aboutDimension scen:CloudCover ; scen:mapsToConcept scen:Overcast ; scen:matchKind "close" ; scen:observationDate "2026-08-25"^^xsd:date .
+scheme:baac-2024-atm-9 a skos:Concept ; skos:inScheme scheme:baac-2024 ; skos:notation "9" ; scen:nativeCode "9" ; skos:prefLabel "atm 9" ; scen:isAtomicCode true .
+scen:BE_Statbel a scen:SourceRegister ; rdfs:label "BE-Statbel" .
+scheme:statbel-2017 a scen:CodingScheme, skos:ConceptScheme ; skos:prefLabel "statbel-2017" ; scen:assertedBy scen:BE_Statbel ; owl:versionInfo "2017" .
+scheme:statbel-2017-CD_LIGHT_CONDITION-1 a skos:Concept ; skos:inScheme scheme:statbel-2017 ; skos:notation "1" ; scen:nativeCode "1" ; skos:prefLabel "Jour" ; scen:isAtomicCode true .
+scheme:statbel-2017-CD_LIGHT_CONDITION-1 skos:closeMatch scen:Daylight .
+scheme:mapping-statbel-2017-CD_LIGHT_CONDITION-1-AmbientLight-Daylight-2026-08-25 a scen:MappingAssertion ; scen:underScheme scheme:statbel-2017 ; scen:nativeCode "1" ; scen:aboutDimension scen:AmbientLight ; scen:mapsToConcept scen:Daylight ; scen:matchKind "close" ; scen:observationDate "2026-08-25"^^xsd:date .
+scheme:statbel-2017-CD_LIGHT_CONDITION-2 a skos:Concept ; skos:inScheme scheme:statbel-2017 ; skos:notation "2" ; scen:nativeCode "2" ; skos:prefLabel "Aube, crépuscule" ; scen:isAtomicCode true .
+scheme:statbel-2017-CD_LIGHT_CONDITION-2 skos:closeMatch scen:Twilight .
+scheme:mapping-statbel-2017-CD_LIGHT_CONDITION-2-AmbientLight-Twilight-2026-08-25 a scen:MappingAssertion ; scen:underScheme scheme:statbel-2017 ; scen:nativeCode "2" ; scen:aboutDimension scen:AmbientLight ; scen:mapsToConcept scen:Twilight ; scen:matchKind "close" ; scen:observationDate "2026-08-25"^^xsd:date .
+scheme:statbel-2017-CD_LIGHT_CONDITION-3 a skos:Concept ; skos:inScheme scheme:statbel-2017 ; skos:notation "3" ; scen:nativeCode "3" ; skos:prefLabel "Nuit, éclairage public présent et allumé" ; scen:isAtomicCode true .
+scheme:statbel-2017-CD_LIGHT_CONDITION-3 skos:closeMatch scen:DarknessStreetlightsLit .
+scheme:mapping-statbel-2017-CD_LIGHT_CONDITION-3-AmbientLight-DarknessStreetlightsLit-2026-08-25 a scen:MappingAssertion ; scen:underScheme scheme:statbel-2017 ; scen:nativeCode "3" ; scen:aboutDimension scen:AmbientLight ; scen:mapsToConcept scen:DarknessStreetlightsLit ; scen:matchKind "close" ; scen:observationDate "2026-08-25"^^xsd:date .
+scheme:statbel-2017-CD_LIGHT_CONDITION-4 a skos:Concept ; skos:inScheme scheme:statbel-2017 ; skos:notation "4" ; scen:nativeCode "4" ; skos:prefLabel "Nuit, pas d'éclairage public présent" ; scen:isAtomicCode true .
+scheme:statbel-2017-CD_LIGHT_CONDITION-4 skos:closeMatch scen:DarknessNoStreetlights .
+scheme:mapping-statbel-2017-CD_LIGHT_CONDITION-4-AmbientLight-DarknessNoStreetlights-2026-08-25 a scen:MappingAssertion ; scen:underScheme scheme:statbel-2017 ; scen:nativeCode "4" ; scen:aboutDimension scen:AmbientLight ; scen:mapsToConcept scen:DarknessNoStreetlights ; scen:matchKind "close" ; scen:observationDate "2026-08-25"^^xsd:date .
+scheme:statbel-2017-CD_LIGHT_CONDITION-5 a skos:Concept ; skos:inScheme scheme:statbel-2017 ; skos:notation "5" ; scen:nativeCode "5" ; skos:prefLabel "Nuit, éclairage public présent, mais pas allumé" ; scen:isAtomicCode true .
+scheme:statbel-2017-CD_LIGHT_CONDITION-5 skos:closeMatch scen:DarknessStreetlightsUnlit .
+scheme:mapping-statbel-2017-CD_LIGHT_CONDITION-5-AmbientLight-DarknessStreetlightsUnlit-2026-08-25 a scen:MappingAssertion ; scen:underScheme scheme:statbel-2017 ; scen:nativeCode "5" ; scen:aboutDimension scen:AmbientLight ; scen:mapsToConcept scen:DarknessStreetlightsUnlit ; scen:matchKind "close" ; scen:observationDate "2026-08-25"^^xsd:date .
+scheme:statbel-2017-CD_LIGHT_CONDITION-9 a skos:Concept ; skos:inScheme scheme:statbel-2017 ; skos:notation "9" ; scen:nativeCode "9" ; skos:prefLabel "Inconnu, indéterminé" ; scen:isAtomicCode true .
+scheme:statbel-2017-CD_WEATHER-1 a skos:Concept ; skos:inScheme scheme:statbel-2017 ; skos:notation "1" ; scen:nativeCode "1" ; skos:prefLabel "Normales" ; scen:isAtomicCode true .
+scheme:statbel-2017-CD_WEATHER-1 skos:closeMatch scen:NoPrecipitation .
+scheme:mapping-statbel-2017-CD_WEATHER-1-Precipitation-NoPrecipitation-2026-08-25 a scen:MappingAssertion ; scen:underScheme scheme:statbel-2017 ; scen:nativeCode "1" ; scen:aboutDimension scen:Precipitation ; scen:mapsToConcept scen:NoPrecipitation ; scen:matchKind "close" ; scen:observationDate "2026-08-25"^^xsd:date .
+scheme:statbel-2017-CD_WEATHER-2 a skos:Concept ; skos:inScheme scheme:statbel-2017 ; skos:notation "2" ; scen:nativeCode "2" ; skos:prefLabel "Pluie" ; scen:isAtomicCode true .
+scheme:statbel-2017-CD_WEATHER-2 skos:closeMatch scen:Rain .
+scheme:mapping-statbel-2017-CD_WEATHER-2-Precipitation-Rain-2026-08-25 a scen:MappingAssertion ; scen:underScheme scheme:statbel-2017 ; scen:nativeCode "2" ; scen:aboutDimension scen:Precipitation ; scen:mapsToConcept scen:Rain ; scen:matchKind "close" ; scen:observationDate "2026-08-25"^^xsd:date .
+scheme:statbel-2017-CD_WEATHER-2_3 a skos:Concept ; skos:inScheme scheme:statbel-2017 ; skos:notation "2/3" ; scen:nativeCode "2/3" ; skos:prefLabel "Pluie+Brouillard (visibilité de moins de 100m)" ; scen:isAtomicCode false .
+scheme:statbel-2017-CD_WEATHER-2_4 a skos:Concept ; skos:inScheme scheme:statbel-2017 ; skos:notation "2/4" ; scen:nativeCode "2/4" ; skos:prefLabel "Pluie+Vent violent, rafales" ; scen:isAtomicCode false .
+scheme:statbel-2017-CD_WEATHER-2_5 a skos:Concept ; skos:inScheme scheme:statbel-2017 ; skos:notation "2/5" ; scen:nativeCode "2/5" ; skos:prefLabel "Pluie+Chutes de neige" ; scen:isAtomicCode false .
+scheme:statbel-2017-CD_WEATHER-2_6 a skos:Concept ; skos:inScheme scheme:statbel-2017 ; skos:notation "2/6" ; scen:nativeCode "2/6" ; skos:prefLabel "Pluie+Grêle" ; scen:isAtomicCode false .
+scheme:statbel-2017-CD_WEATHER-2_7 a skos:Concept ; skos:inScheme scheme:statbel-2017 ; skos:notation "2/7" ; scen:nativeCode "2/7" ; skos:prefLabel "Pluie+Autre (fumée épaisse,...)" ; scen:isAtomicCode false .
+scheme:statbel-2017-CD_WEATHER-3 a skos:Concept ; skos:inScheme scheme:statbel-2017 ; skos:notation "3" ; scen:nativeCode "3" ; skos:prefLabel "Brouillard (visibilité de moins de 100m)" ; scen:isAtomicCode true .
+scheme:statbel-2017-CD_WEATHER-3 skos:closeMatch scen:FogOrMist .
+scheme:mapping-statbel-2017-CD_WEATHER-3-VisibilityObscurant-FogOrMist-2026-08-25 a scen:MappingAssertion ; scen:underScheme scheme:statbel-2017 ; scen:nativeCode "3" ; scen:aboutDimension scen:VisibilityObscurant ; scen:mapsToConcept scen:FogOrMist ; scen:matchKind "close" ; scen:observationDate "2026-08-25"^^xsd:date .
+scheme:statbel-2017-CD_WEATHER-4 a skos:Concept ; skos:inScheme scheme:statbel-2017 ; skos:notation "4" ; scen:nativeCode "4" ; skos:prefLabel "Vent violent, rafales" ; scen:isAtomicCode true .
+scheme:statbel-2017-CD_WEATHER-4 skos:closeMatch scen:HighWind .
+scheme:mapping-statbel-2017-CD_WEATHER-4-Wind-HighWind-2026-08-25 a scen:MappingAssertion ; scen:underScheme scheme:statbel-2017 ; scen:nativeCode "4" ; scen:aboutDimension scen:Wind ; scen:mapsToConcept scen:HighWind ; scen:matchKind "close" ; scen:observationDate "2026-08-25"^^xsd:date .
+scheme:statbel-2017-CD_WEATHER-4_5 a skos:Concept ; skos:inScheme scheme:statbel-2017 ; skos:notation "4/5" ; scen:nativeCode "4/5" ; skos:prefLabel "Vent violent, rafales+Chutes de neige" ; scen:isAtomicCode false .
+scheme:statbel-2017-CD_WEATHER-4_6 a skos:Concept ; skos:inScheme scheme:statbel-2017 ; skos:notation "4/6" ; scen:nativeCode "4/6" ; skos:prefLabel "Vent violent, rafales+Grêle" ; scen:isAtomicCode false .
+scheme:statbel-2017-CD_WEATHER-5 a skos:Concept ; skos:inScheme scheme:statbel-2017 ; skos:notation "5" ; scen:nativeCode "5" ; skos:prefLabel "Chutes de neige" ; scen:isAtomicCode true .
+scheme:statbel-2017-CD_WEATHER-5 skos:closeMatch scen:Snow .
+scheme:mapping-statbel-2017-CD_WEATHER-5-Precipitation-Snow-2026-08-25 a scen:MappingAssertion ; scen:underScheme scheme:statbel-2017 ; scen:nativeCode "5" ; scen:aboutDimension scen:Precipitation ; scen:mapsToConcept scen:Snow ; scen:matchKind "close" ; scen:observationDate "2026-08-25"^^xsd:date .
+scheme:statbel-2017-CD_WEATHER-5_6 a skos:Concept ; skos:inScheme scheme:statbel-2017 ; skos:notation "5/6" ; scen:nativeCode "5/6" ; skos:prefLabel "Chutes de neige+Grêle" ; scen:isAtomicCode false .
+scheme:statbel-2017-CD_WEATHER-6 a skos:Concept ; skos:inScheme scheme:statbel-2017 ; skos:notation "6" ; scen:nativeCode "6" ; skos:prefLabel "Grêle" ; scen:isAtomicCode true .
+scheme:statbel-2017-CD_WEATHER-6 skos:closeMatch scen:Hail .
+scheme:mapping-statbel-2017-CD_WEATHER-6-Precipitation-Hail-2026-08-25 a scen:MappingAssertion ; scen:underScheme scheme:statbel-2017 ; scen:nativeCode "6" ; scen:aboutDimension scen:Precipitation ; scen:mapsToConcept scen:Hail ; scen:matchKind "close" ; scen:observationDate "2026-08-25"^^xsd:date .
+scheme:statbel-2017-CD_WEATHER-7 a skos:Concept ; skos:inScheme scheme:statbel-2017 ; skos:notation "7" ; scen:nativeCode "7" ; skos:prefLabel "Autre (fumée épaisse,...)" ; scen:isAtomicCode true .
+scheme:statbel-2017-CD_WEATHER-7 skos:closeMatch scen:SmokeOrOther .
+scheme:mapping-statbel-2017-CD_WEATHER-7-VisibilityObscurant-SmokeOrOther-2026-08-25 a scen:MappingAssertion ; scen:underScheme scheme:statbel-2017 ; scen:nativeCode "7" ; scen:aboutDimension scen:VisibilityObscurant ; scen:mapsToConcept scen:SmokeOrOther ; scen:matchKind "close" ; scen:observationDate "2026-08-25"^^xsd:date .
+scheme:statbel-2017-CD_WEATHER-9 a skos:Concept ; skos:inScheme scheme:statbel-2017 ; skos:notation "9" ; scen:nativeCode "9" ; skos:prefLabel "Inconnues, indéterminées" ; scen:isAtomicCode true .

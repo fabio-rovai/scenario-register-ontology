@@ -1,0 +1,114 @@
+{
+ "stats19-2024": {
+  "n": 513801,
+  "fields": {
+   "light_conditions": {
+    "4": 105834,
+    "1": 368193,
+    "7": 8596,
+    "5": 3706,
+    "6": 27438,
+    "-1": 34
+   },
+   "weather_conditions": {
+    "1": 413632,
+    "2": 55834,
+    "9": 14566,
+    "8": 15955,
+    "5": 5173,
+    "4": 4472,
+    "7": 2128,
+    "3": 1791,
+    "6": 238,
+    "-1": 12
+   },
+   "road_surface_conditions": {
+    "1": 374268,
+    "2": 120572,
+    "-1": 3527,
+    "5": 788,
+    "9": 6721,
+    "4": 6668,
+    "3": 1257
+   }
+  }
+ },
+ "baac-2024": {
+  "n": 54402,
+  "fields": {
+   "lum": {
+    "2": 3599,
+    "1": 35580,
+    "5": 8499,
+    "3": 6101,
+    "4": 623
+   },
+   "atm": {
+    "5": 529,
+    "7": 817,
+    "1": 41802,
+    "2": 6779,
+    "8": 2374,
+    "3": 1449,
+    "9": 250,
+    "6": 169,
+    "4": 233
+   }
+  }
+ },
+ "statbel-2017": {
+  "n": 289532,
+  "fields": {
+   "CD_LIGHT_CONDITION": {
+    "3": 56044,
+    "9": 9918,
+    "1": 199795,
+    "2": 13688,
+    "4": 7175,
+    "5": 2912
+   },
+   "CD_WEATHER": {
+    "1": 226636,
+    "9": 27763,
+    "5": 1466,
+    "2": 29706,
+    "6": 206,
+    "3": 1193,
+    "5/6": 11,
+    "7": 1238,
+    "4/5": 11,
+    "2/5": 38,
+    "4": 814,
+    "2/4": 416,
+    "2/3": 15,
+    "2/6": 15,
+    "2/7": 3,
+    "4/6": 1
+   }
+  },
+  "labels": {
+   "CD_LIGHT_CONDITION|3": "Nuit, \u00e9clairage public pr\u00e9sent et allum\u00e9",
+   "CD_WEATHER|1": "Normales",
+   "CD_LIGHT_CONDITION|9": "Inconnu, ind\u00e9termin\u00e9",
+   "CD_WEATHER|9": "Inconnues, ind\u00e9termin\u00e9es",
+   "CD_LIGHT_CONDITION|1": "Jour",
+   "CD_WEATHER|5": "Chutes de neige",
+   "CD_WEATHER|2": "Pluie",
+   "CD_WEATHER|6": "Gr\u00eale",
+   "CD_LIGHT_CONDITION|2": "Aube, cr\u00e9puscule",
+   "CD_LIGHT_CONDITION|4": "Nuit, pas d'\u00e9clairage public pr\u00e9sent",
+   "CD_WEATHER|3": "Brouillard (visibilit\u00e9 de moins de 100m)",
+   "CD_WEATHER|5/6": "Chutes de neige+Gr\u00eale",
+   "CD_WEATHER|7": "Autre (fum\u00e9e \u00e9paisse,...)",
+   "CD_WEATHER|4/5": "Vent violent, rafales+Chutes de neige",
+   "CD_WEATHER|2/5": "Pluie+Chutes de neige",
+   "CD_WEATHER|4": "Vent violent, rafales",
+   "CD_WEATHER|2/4": "Pluie+Vent violent, rafales",
+   "CD_WEATHER|2/3": "Pluie+Brouillard (visibilit\u00e9 de moins de 100m)",
+   "CD_LIGHT_CONDITION|5": "Nuit, \u00e9clairage public pr\u00e9sent, mais pas allum\u00e9",
+   "CD_WEATHER|2/6": "Pluie+Gr\u00eale",
+   "CD_WEATHER|2/7": "Pluie+Autre (fum\u00e9e \u00e9paisse,...)",
+   "CD_WEATHER|4/6": "Vent violent, rafales+Gr\u00eale"
+  }
+ }
+}

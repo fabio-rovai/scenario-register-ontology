@@ -1,0 +1,23 @@
+@prefix scen: <https://gov.tesseract.academy/def/scenario#> .
+@prefix scheme: <https://gov.tesseract.academy/def/scenario/scheme#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix owl:  <http://www.w3.org/2002/07/owl#> .
+@prefix rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+@prefix sh:   <http://www.w3.org/ns/shacl#> .
+@prefix dct:  <http://purl.org/dc/terms/> .
+
+# Closed-world check: every asserted native code must be declared in its scheme.
+scen:CodeDeclaredShape a sh:NodeShape ; sh:targetClass scen:ConditionAssertion ;
+  sh:sparql [ sh:message "Native code is not declared as a skos:Concept in its own scheme (closed-world vocabulary violation)." ;
+    sh:select """SELECT $this WHERE {
+      $this <https://gov.tesseract.academy/def/scenario#nativeCode> ?c ; <https://gov.tesseract.academy/def/scenario#underScheme> ?s .
+      FILTER NOT EXISTS { ?k <http://www.w3.org/2004/02/skos/core#inScheme> ?s ;
+                             <http://www.w3.org/2004/02/skos/core#notation> ?c }
+    }""" ] .
+
+# A scheme must not claim exactMatch anywhere: no two registers carve these axes identically.
+scen:NoExactMatchShape a sh:NodeShape ; sh:targetSubjectsOf skos:exactMatch ;
+  sh:property [ sh:path skos:exactMatch ; sh:maxCount 0 ;
+                sh:message "exactMatch asserted between national code and common concept; only close/broad/narrow are defensible." ] .

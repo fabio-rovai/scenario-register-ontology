@@ -1,0 +1,50 @@
+@prefix scen: <https://gov.tesseract.academy/def/scenario#> .
+@prefix scheme: <https://gov.tesseract.academy/def/scenario/scheme#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix owl:  <http://www.w3.org/2002/07/owl#> .
+@prefix rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+@prefix sh:   <http://www.w3.org/ns/shacl#> .
+@prefix dct:  <http://purl.org/dc/terms/> .
+
+<https://gov.tesseract.academy/def/scenario> a owl:Ontology ;
+  dct:title "Scenario Register Ontology for Automated Driving Validation" ;
+  dct:description "Reified, provenance-carrying model of national road collision registers and their projection onto a common condition taxonomy." ;
+  owl:versionInfo "0.1.0" .
+
+scen:Collision a owl:Class ; rdfs:label "Collision" ; rdfs:comment "A real-world road collision event recorded by one or more registers." .
+scen:SourceRegister a owl:Class ; rdfs:label "SourceRegister" ; rdfs:comment "A national or regional authority that publishes collision records." .
+scen:CodingScheme a owl:Class ; rdfs:label "CodingScheme" ; rdfs:comment "A dated, versioned coding scheme published by a register. Codes are only meaningful relative to a scheme version." .
+scen:ConditionDimension a owl:Class ; rdfs:label "ConditionDimension" ; rdfs:comment "An orthogonal axis of environmental condition, such as ambient light or precipitation." .
+scen:ConditionAssertion a owl:Class ; rdfs:label "ConditionAssertion" ; rdfs:comment "A dated claim by a register that, under a named scheme version, a collision carried a given native code on a given dimension. Reified because registers disagree and schemes change." .
+scen:ExpressibilityAssertion a owl:Class ; rdfs:label "ExpressibilityAssertion" ; rdfs:comment "A dated claim that a named scheme can or cannot express a given common concept. Inexpressibility is a first-class finding, not a footnote." .
+scen:MappingAssertion a owl:Class ; rdfs:label "MappingAssertion" ; rdfs:comment "A dated, graded claim that a native code projects onto a common concept." .
+scen:CoverageObservation a owl:Class ; rdfs:label "CoverageObservation" ; rdfs:comment "A dated result of matching a reference validation scenario against a derived scenario catalogue." .
+scen:FunctionalScenario a owl:Class ; rdfs:label "FunctionalScenario" ; rdfs:comment "An abstract scenario derived from collision evidence." .
+scen:ReferenceScenario a owl:Class ; rdfs:label "ReferenceScenario" ; rdfs:comment "A validation scenario from an external catalogue such as Euro NCAP or UN/ECE R157." .
+scen:assertedBy a owl:ObjectProperty ; rdfs:label "assertedBy" ; rdfs:domain [ owl:unionOf ( scen:ConditionAssertion scen:CodingScheme ) ] ; rdfs:range scen:SourceRegister ; rdfs:comment "Register making the claim." .
+scen:underScheme a owl:ObjectProperty ; rdfs:label "underScheme" ; rdfs:domain [ owl:unionOf ( scen:ConditionAssertion scen:MappingAssertion ) ] ; rdfs:range scen:CodingScheme ; rdfs:comment "Scheme version the code is drawn from." .
+scen:aboutDimension a owl:ObjectProperty ; rdfs:label "aboutDimension" ; rdfs:domain [ owl:unionOf ( scen:ConditionAssertion scen:ExpressibilityAssertion scen:MappingAssertion ) ] ; rdfs:range scen:ConditionDimension ; rdfs:comment "Axis the claim concerns." .
+scen:mapsToConcept a owl:ObjectProperty ; rdfs:label "mapsToConcept" ; rdfs:domain [ owl:unionOf ( scen:ConditionAssertion scen:MappingAssertion ) ] ; rdfs:comment "Common-taxonomy concept the native code projects onto." .
+scen:concernsScheme a owl:ObjectProperty ; rdfs:label "concernsScheme" ; rdfs:domain scen:ExpressibilityAssertion ; rdfs:range scen:CodingScheme ; rdfs:comment "Scheme an expressibility claim is about." .
+scen:concernsConcept a owl:ObjectProperty ; rdfs:label "concernsConcept" ; rdfs:domain scen:ExpressibilityAssertion ; rdfs:comment "Common concept an expressibility claim is about." .
+scen:nativeCode a owl:DatatypeProperty ; rdfs:label "nativeCode" ; rdfs:domain [ owl:unionOf ( scen:ConditionAssertion scen:MappingAssertion ) ] ; rdfs:range xsd:string ; rdfs:comment "Verbatim code as published." .
+scen:nativeLabel a owl:DatatypeProperty ; rdfs:label "nativeLabel" ; rdfs:domain scen:MappingAssertion ; rdfs:range xsd:string ; rdfs:comment "Verbatim label as published." .
+scen:observationDate a owl:DatatypeProperty ; rdfs:label "observationDate" ; rdfs:domain [ owl:unionOf ( scen:ConditionAssertion scen:ExpressibilityAssertion scen:MappingAssertion scen:CoverageObservation ) ] ; rdfs:range xsd:date ; rdfs:comment "Date the claim was observed. Part of assertion identity." .
+scen:recordCount a owl:DatatypeProperty ; rdfs:label "recordCount" ; rdfs:domain scen:ConditionAssertion ; rdfs:range xsd:integer ; rdfs:comment "Number of source records carrying this code." .
+scen:matchKind a owl:DatatypeProperty ; rdfs:label "matchKind" ; rdfs:domain scen:MappingAssertion ; rdfs:range xsd:string ; rdfs:comment "close, broad or narrow. Never exact." .
+scen:isExpressible a owl:DatatypeProperty ; rdfs:label "isExpressible" ; rdfs:domain scen:ExpressibilityAssertion ; rdfs:range xsd:boolean ; rdfs:comment "Whether the scheme can express the concept at all." .
+scen:inexpressibilityReason a owl:DatatypeProperty ; rdfs:label "inexpressibilityReason" ; rdfs:domain scen:ExpressibilityAssertion ; rdfs:range xsd:string ; rdfs:comment "Why a scheme cannot express a concept." .
+scen:isInferred a owl:DatatypeProperty ; rdfs:label "isInferred" ; rdfs:domain scen:ConditionAssertion ; rdfs:range xsd:boolean ; rdfs:comment "True when the value was inferred rather than published." .
+scen:uncertainty a owl:DatatypeProperty ; rdfs:label "uncertainty" ; rdfs:domain [ owl:unionOf ( scen:ConditionAssertion scen:MappingAssertion ) ] ; rdfs:range xsd:decimal ; rdfs:comment "Required on inferred values. 0 means certain." .
+scen:isAtomicCode a owl:DatatypeProperty ; rdfs:label "isAtomicCode" ; rdfs:domain [ owl:unionOf ( scen:ConditionAssertion scen:MappingAssertion ) ] ; rdfs:range xsd:boolean ; rdfs:comment "False when a code-typed field carries a set expression." .
+scen:assessmentStatus a owl:DatatypeProperty ; rdfs:label "assessmentStatus" ; rdfs:domain scen:ExpressibilityAssertion ; rdfs:range xsd:string ; rdfs:comment "expressible, inexpressible or notAssessed. Three answers, never two." .
+scen:AmbientLight a scen:ConditionDimension ; rdfs:label "AmbientLight" .
+scen:Precipitation a scen:ConditionDimension ; rdfs:label "Precipitation" .
+scen:Wind a scen:ConditionDimension ; rdfs:label "Wind" .
+scen:VisibilityObscurant a scen:ConditionDimension ; rdfs:label "VisibilityObscurant" .
+scen:Glare a scen:ConditionDimension ; rdfs:label "Glare" .
+scen:CloudCover a scen:ConditionDimension ; rdfs:label "CloudCover" .
+scen:SurfaceState a scen:ConditionDimension ; rdfs:label "SurfaceState" .
+scen:SurfaceContaminant a scen:ConditionDimension ; rdfs:label "SurfaceContaminant" .

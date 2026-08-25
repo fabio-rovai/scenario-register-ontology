@@ -1,0 +1,34 @@
+@prefix scen: <https://gov.tesseract.academy/def/scenario#> .
+@prefix scheme: <https://gov.tesseract.academy/def/scenario/scheme#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix owl:  <http://www.w3.org/2002/07/owl#> .
+@prefix rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+@prefix sh:   <http://www.w3.org/ns/shacl#> .
+@prefix dct:  <http://purl.org/dc/terms/> .
+
+# Inferred values must carry uncertainty. This is the challenge's own prohibition
+# on hallucinating missing data without uncertainty representation.
+scen:InferredNeedsUncertaintyShape a sh:NodeShape ; sh:targetClass scen:ConditionAssertion ;
+  sh:sparql [ sh:message "Inferred assertion carries no uncertainty value." ;
+    sh:select """SELECT $this WHERE {
+      $this <https://gov.tesseract.academy/def/scenario#isInferred> true .
+      FILTER NOT EXISTS { $this <https://gov.tesseract.academy/def/scenario#uncertainty> ?u }
+    }""" ] .
+
+# A non-atomic code (set expression in a code-typed field) must be flagged.
+scen:NonAtomicCodeShape a sh:NodeShape ; sh:targetClass scen:ConditionAssertion ;
+  sh:sparql [ sh:message "Code contains a set expression but is not flagged non-atomic." ;
+    sh:select """SELECT $this WHERE {
+      $this <https://gov.tesseract.academy/def/scenario#nativeCode> ?c ; <https://gov.tesseract.academy/def/scenario#isAtomicCode> true .
+      FILTER(CONTAINS(STR(?c), "/"))
+    }""" ] .
+
+# Inexpressibility must be explained, never left bare.
+scen:InexpressibleNeedsReasonShape a sh:NodeShape ; sh:targetClass scen:ExpressibilityAssertion ;
+  sh:sparql [ sh:message "Scheme declared unable to express a concept without a stated reason." ;
+    sh:select """SELECT $this WHERE {
+      $this <https://gov.tesseract.academy/def/scenario#isExpressible> false .
+      FILTER NOT EXISTS { $this <https://gov.tesseract.academy/def/scenario#inexpressibilityReason> ?r }
+    }""" ] .
