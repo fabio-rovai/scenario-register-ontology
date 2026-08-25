@@ -25,6 +25,20 @@ scen:NonAtomicCodeShape a sh:NodeShape ; sh:targetClass scen:ConditionAssertion 
       FILTER(CONTAINS(STR(?c), "/"))
     }""" ] .
 
+# Coverage has three colours, never two, and the third must be explained.
+scen:CoverageThreeColourShape a sh:NodeShape ; sh:targetClass scen:CoverageObservation ;
+  sh:property [ sh:path scen:coverageStatus ; sh:minCount 1 ; sh:datatype xsd:string ;
+                sh:in ( "covered" "uncovered" "notAssessable" ) ;
+                sh:message "Coverage must be covered, uncovered or notAssessable." ] ;
+  sh:property [ sh:path scen:observationDate ; sh:minCount 1 ; sh:datatype xsd:date ] .
+
+scen:NotAssessableNeedsReasonShape a sh:NodeShape ; sh:targetClass scen:CoverageObservation ;
+  sh:sparql [ sh:message "A notAssessable coverage cell carries no reason, so it is indistinguishable from a real gap." ;
+    sh:select """SELECT $this WHERE {
+      $this <https://gov.tesseract.academy/def/scenario#coverageStatus> "notAssessable" .
+      FILTER NOT EXISTS { $this <https://gov.tesseract.academy/def/scenario#coverageReason> ?r }
+    }""" ] .
+
 # Inexpressibility must be explained, never left bare.
 scen:InexpressibleNeedsReasonShape a sh:NodeShape ; sh:targetClass scen:ExpressibilityAssertion ;
   sh:sparql [ sh:message "Scheme declared unable to express a concept without a stated reason." ;

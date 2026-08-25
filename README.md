@@ -24,6 +24,26 @@ scenario catalogue naively and coverage analysis will report that the UK has no
 twilight scenarios, which is a fact about a coding scheme rather than about
 British roads.
 
+## Coverage in three colours
+
+Component 3 matches the harmonised evidence against the openly licensed reference
+catalogues, Euro NCAP scenarios under MPL-2.0 and UN/ECE R157 ALKS under MIT.
+Coverage is reported in three colours rather than two.
+
+| Colour | Meaning | Cells |
+|---|---|---|
+| covered | the register expresses the condition and holds records | 15 |
+| uncovered | the register expresses the condition and holds none | 0 |
+| notAssessable | the register cannot express the condition at all | 3 |
+
+Every existing method folds the third colour into the second, which turns a
+coding-scheme limitation into a reported gap in road safety evidence.
+
+The reference catalogue is itself narrower than the registers. It declares two
+lighting environments, `Sunny` and `Night`, covering two of the six ambient-light
+conditions the three registers distinguish, and only 3 of its 132 scenario files
+bind a lighting parameter at all.
+
 ## Design
 
 A code is never a property of a collision. It is a dated claim by a named
@@ -48,8 +68,10 @@ claims collapse onto one node and the register's history disappears.
 ## Verify it yourself
 
 ```
-python3 build.py     # harvest census, emit ontology, schemes, evidence, shapes
-python3 verify.py    # dual computation: source CSV against SPARQL, exits non-zero on disagreement
+bash data/fetch_reference.sh   # clone the openly licensed reference catalogues
+python3 build.py               # census, then emit ontology, schemes, evidence, shapes
+python3 reference.py           # ingest reference catalogues, compute three-colour coverage
+python3 verify.py              # dual computation, exits non-zero on any disagreement
 ```
 
 Every headline number is computed twice, once set-based from the source CSVs and

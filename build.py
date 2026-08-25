@@ -212,6 +212,8 @@ def emit_core():
         ("CoverageObservation", "A dated result of matching a reference validation scenario against a derived scenario catalogue."),
         ("FunctionalScenario", "An abstract scenario derived from collision evidence."),
         ("ReferenceScenario", "A validation scenario from an external catalogue such as Euro NCAP or UN/ECE R157."),
+        ("ReferenceCatalogue", "An external, openly licensed collection of validation scenarios."),
+        ("ReferenceEnvironment", "An environment definition declared by a reference catalogue, such as a lighting condition."),
     ]
     for c, d in classes:
         L.append(f'scen:{c} a owl:Class ; rdfs:label "{c}" ; rdfs:comment "{esc(d)}" .')
@@ -231,10 +233,14 @@ def emit_core():
          "Axis the claim concerns."),
         ("mapsToConcept", None, ["ConditionAssertion", "MappingAssertion"],
          "Common-taxonomy concept the native code projects onto."),
-        ("concernsScheme", "CodingScheme", ["ExpressibilityAssertion"],
-         "Scheme an expressibility claim is about."),
-        ("concernsConcept", None, ["ExpressibilityAssertion"],
-         "Common concept an expressibility claim is about."),
+        ("concernsScheme", "CodingScheme", ["ExpressibilityAssertion", "CoverageObservation"],
+         "Scheme an expressibility or coverage claim is about."),
+        ("concernsConcept", None, ["ExpressibilityAssertion", "CoverageObservation"],
+         "Common concept an expressibility or coverage claim is about."),
+        ("inCatalogue", "ReferenceCatalogue", ["ReferenceScenario", "ReferenceEnvironment"],
+         "Catalogue a reference scenario or environment belongs to."),
+        ("standsForConcept", None, ["ReferenceEnvironment"],
+         "Common concept a reference environment stands for, derived from its declared illuminance."),
     ]
     for p, rng, doms, d in props:
         r = f" ; rdfs:range scen:{rng}" if rng else ""
@@ -252,13 +258,25 @@ def emit_core():
         ("uncertainty", "decimal", "Required on inferred values. 0 means certain."),
         ("isAtomicCode", "boolean", "False when a code-typed field carries a set expression."),
         ("assessmentStatus", "string", "expressible, inexpressible or notAssessed. Three answers, never two."),
+        ("sourceRepository", "string", "Public repository a reference catalogue was read from."),
+        ("licence", "string", "Licence of the reference catalogue."),
+        ("protocol", "string", "Protocol a reference scenario belongs to."),
+        ("variantCount", "integer", "Number of scenario files sharing one scenario identifier."),
+        ("illuminanceLux", "string", "Illuminance declared by a reference environment."),
+        ("sunElevationExpression", "string", "Sun elevation expression as published, verbatim."),
+        ("fractionalCloudCover", "string", "Cloud cover declared by a reference environment."),
+        ("encodesMoonAsSun", "boolean", "True when a catalogue repurposes the Sun element to represent the Moon."),
+        ("machineReadableWarning", "string", "Where a file's meaning lives in a comment rather than in data."),
+        ("coverageStatus", "string", "covered, uncovered or notAssessable. Three colours, never two."),
+        ("representedInReference", "boolean", "Whether the reference catalogue can represent this condition at all."),
+        ("coverageReason", "string", "Why a coverage cell is not simply covered."),
     ]
     DOMS = {
         "nativeCode": ["ConditionAssertion", "MappingAssertion"],
         "nativeLabel": ["MappingAssertion"],
         "observationDate": ["ConditionAssertion", "ExpressibilityAssertion",
                             "MappingAssertion", "CoverageObservation"],
-        "recordCount": ["ConditionAssertion"],
+        "recordCount": ["ConditionAssertion", "CoverageObservation"],
         "matchKind": ["MappingAssertion"],
         "isExpressible": ["ExpressibilityAssertion"],
         "inexpressibilityReason": ["ExpressibilityAssertion"],
@@ -266,6 +284,18 @@ def emit_core():
         "uncertainty": ["ConditionAssertion", "MappingAssertion"],
         "isAtomicCode": ["ConditionAssertion", "MappingAssertion"],
         "assessmentStatus": ["ExpressibilityAssertion"],
+        "sourceRepository": ["ReferenceCatalogue"],
+        "licence": ["ReferenceCatalogue"],
+        "protocol": ["ReferenceScenario"],
+        "variantCount": ["ReferenceScenario"],
+        "illuminanceLux": ["ReferenceEnvironment"],
+        "sunElevationExpression": ["ReferenceEnvironment"],
+        "fractionalCloudCover": ["ReferenceEnvironment"],
+        "encodesMoonAsSun": ["ReferenceEnvironment"],
+        "machineReadableWarning": ["ReferenceEnvironment"],
+        "coverageStatus": ["CoverageObservation"],
+        "representedInReference": ["CoverageObservation"],
+        "coverageReason": ["CoverageObservation"],
     }
     for p, t, d in dprops:
         L.append(f'scen:{p} a owl:DatatypeProperty ; rdfs:label "{p}" ; '
@@ -438,6 +468,20 @@ scen:NonAtomicCodeShape a sh:NodeShape ; sh:targetClass scen:ConditionAssertion 
     sh:select \"\"\"SELECT $this WHERE {
       $this <%(ns)snativeCode> ?c ; <%(ns)sisAtomicCode> true .
       FILTER(CONTAINS(STR(?c), "/"))
+    }\"\"\" ] .
+
+# Coverage has three colours, never two, and the third must be explained.
+scen:CoverageThreeColourShape a sh:NodeShape ; sh:targetClass scen:CoverageObservation ;
+  sh:property [ sh:path scen:coverageStatus ; sh:minCount 1 ; sh:datatype xsd:string ;
+                sh:in ( "covered" "uncovered" "notAssessable" ) ;
+                sh:message "Coverage must be covered, uncovered or notAssessable." ] ;
+  sh:property [ sh:path scen:observationDate ; sh:minCount 1 ; sh:datatype xsd:date ] .
+
+scen:NotAssessableNeedsReasonShape a sh:NodeShape ; sh:targetClass scen:CoverageObservation ;
+  sh:sparql [ sh:message "A notAssessable coverage cell carries no reason, so it is indistinguishable from a real gap." ;
+    sh:select \"\"\"SELECT $this WHERE {
+      $this <%(ns)scoverageStatus> "notAssessable" .
+      FILTER NOT EXISTS { $this <%(ns)scoverageReason> ?r }
     }\"\"\" ] .
 
 # Inexpressibility must be explained, never left bare.

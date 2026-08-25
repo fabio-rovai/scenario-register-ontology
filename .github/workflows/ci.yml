@@ -10,6 +10,8 @@ jobs:
       - run: pip install rdflib pyshacl
       - name: Rebuild artefacts from committed census
         run: python3 build.py
+      - name: Ingest reference catalogue and compute coverage
+        run: python3 reference.py
       - name: Dual-path verification
         run: python3 verify.py
       - name: SHACL, three layers
@@ -19,7 +21,7 @@ jobs:
           from rdflib import Graph
           import sys
           d = Graph()
-          for f in ['ontology/scenario.ttl','ontology/schemes.ttl','ontology/evidence.ttl']:
+          for f in ['ontology/scenario.ttl','ontology/schemes.ttl','ontology/evidence.ttl','ontology/reference.ttl']:
               d.parse(f)
           bad = 0
           for l in ['layer1_structural','layer2_scheme','layer3_crosssource']:

@@ -100,14 +100,63 @@ across 13 fields between the 2011 and 2024 formats, including `weather_condition
 `vehicle_location_restricted_lane` (12). Pooling STATS19 across that boundary
 without applying the map merges incompatible semantics under one label.
 
-### Hypothesis that died
+### 6. The reference catalogue is blinder than the registers
 
-We predicted the Belgian composite codes would badly fragment scenario
+Component 3 needs something to match against. We ingested the two openly licensed
+reference catalogues the challenge itself names: `vectorgrp/OSC-NCAP-scenarios`
+under MPL-2.0, which implements Euro NCAP protocol scenarios in OpenSCENARIO XML,
+and `ika-rwth-aachen/alks-scenarios` under MIT, which implements UN/ECE R157 ALKS
+scenarios as a generator rather than as instance documents. No ASAM standard text
+is reproduced; we read instance documents and public parameter names.
+
+| Measure | Value |
+|---|---|
+| Euro NCAP scenario files | 132 |
+| Distinct `Scenario_ID` | 19, across three protocols |
+| Declared lighting environments | 2, `Sunny` and `Night` |
+| Ambient-light conditions the three registers distinguish | 6 |
+| Ambient-light conditions the reference catalogue represents | 2 |
+| Files that bind `LightingConditions` | 3 of 132 |
+| UN/ECE R157 scenario generators | 3, cut-in, cut-out and deceleration |
+
+Twilight is absent from the reference catalogue as well as from STATS19, so a
+twilight scenario cannot be tested and could not be found if it were. The state of
+street lighting, which all three registers record and which materially changes a
+night-time pedestrian scenario, collapses into a single `Night`.
+
+### 7. Three-colour coverage, computed
+
+Over the ambient-light axis, six conditions across three registers gives eighteen
+coverage cells: **15 covered, 0 uncovered, 3 notAssessable**. The three
+not-assessable cells are UK twilight, and the lighting-unknown condition in the
+French and Belgian schemes. A conventional two-colour report would print those
+three as gaps in the evidence. They are not gaps. They are conditions the coding
+schemes cannot express, and the distinction is the difference between a research
+question and a false safety finding.
+
+### Hypothesis that died, twice
+
+**First.** We predicted the Belgian composite codes would badly fragment scenario
 clustering. They do not. Only 510 rows carry a composite code, which is 0.18% of
 the Belgian data, and the plain rain code accounts for 98.4% of all rain rows.
 The composite structure remains a genuine correctness defect, because a
 code-typed field carrying set expressions breaks grouping and any code-to-code
 map, but it is not a coverage problem and is not reported as one.
+
+**Second, and more instructive.** We flagged the Euro NCAP `Night` environment as
+carrying a copy-paste defect, because it declares a sun elevation of roughly 66
+degrees together with an illuminance of 0.1 lux, which is impossible for the Sun.
+Reading the raw file rather than the parsed values corrected us: the comment says
+`using sun to represent the moon with maximum elevation in Germany`. OpenSCENARIO
+has no lunar element, so repurposing `Sun` is the only mechanism available, and
+the authors documented it. The reading was wrong and the correction stands here.
+
+What survives is smaller and better. Every machine-readable value in that element
+says bright daylight, and the one thing that says otherwise is an XML comment,
+which no parser reads. Our own alignment initially placed `Night` scenarios
+against daytime collisions for exactly that reason. The graph now records the
+condition explicitly on `scen:refenv-Night`, and a report is drafted for the
+maintainers at `docs/defect-reports/02`.
 
 ## Defect found in a source register
 

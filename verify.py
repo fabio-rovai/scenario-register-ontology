@@ -73,7 +73,8 @@ else:
 
 # ------------------------------------------------------------- Path B: SPARQL
 g = Graph()
-for f in ("ontology/scenario.ttl", "ontology/schemes.ttl", "ontology/evidence.ttl"):
+for f in ("ontology/scenario.ttl", "ontology/schemes.ttl", "ontology/evidence.ttl",
+          "ontology/reference.ttl"):
     g.parse(os.path.join(HERE, f))
 print(f"graph: {len(g):,} triples\n")
 
@@ -146,6 +147,60 @@ for r in g.query(q2):
     n_codes, n_rows = int(r[0]), int(r[1] or 0)
 print(f"\n=== Non-atomic (set-valued) codes: {n_codes} distinct codes, {n_rows:,} rows "
       f"({100*n_rows/n_be:.2f}% of BE) ===")
+
+# --------------------------------- Component 3: three-colour coverage, dual path
+print("\n=== Component 3 coverage, recomputed independently ===")
+import importlib
+_b = importlib.import_module("build")
+_cen = __import__("json").load(open(CACHE))
+LIGHT_FIELD = {"stats19-2024": "light_conditions", "baac-2024": "lum",
+               "statbel-2017": "CD_LIGHT_CONDITION"}
+ALL_LIGHT = ["Daylight", "Twilight", "DarknessStreetlightsLit",
+             "DarknessStreetlightsUnlit", "DarknessNoStreetlights",
+             "DarknessLightingUnknown"]
+py_tally = collections.Counter()
+py_cells = {}
+for concept in ALL_LIGHT:
+    for sid, meta in _b.SCHEMES.items():
+        field = LIGHT_FIELD[sid]
+        mapping = meta["fields"][field][1]
+        codes = [c for c, t in mapping.items() if any(x[1] == concept for x in t)]
+        n = sum(int(_cen[sid]["fields"][field].get(c, 0)) for c in codes)
+        st = "notAssessable" if not codes else ("uncovered" if n == 0 else "covered")
+        py_tally[st] += 1
+        py_cells[(sid, concept)] = st
+
+qc = """
+PREFIX scen: <%s>
+SELECT ?st (COUNT(?o) AS ?n) WHERE {
+  ?o a scen:CoverageObservation ; scen:coverageStatus ?st .
+} GROUP BY ?st""" % NS
+sp_tally = {str(r[0]): int(r[1]) for r in g.query(qc)}
+for st in ("covered", "uncovered", "notAssessable"):
+    check(f"coverage cells, {st}", py_tally[st], sp_tally.get(st, 0))
+
+qk = """
+PREFIX scen: <%s>
+SELECT ?st WHERE {
+  ?o a scen:CoverageObservation ; scen:concernsScheme scheme:stats19-2024 ;
+     scen:concernsConcept scen:Twilight ; scen:coverageStatus ?st .
+}""" % NS
+g.bind("scheme", "https://gov.tesseract.academy/def/scenario/scheme#")
+uk_tw = [str(r[0]) for r in g.query(qk)]
+ok = uk_tw == ["notAssessable"]
+print(f"  {'PASS' if ok else 'FAIL'}  known-answer: UK twilight coverage is notAssessable, "
+      f"not a false gap  (got {uk_tw})")
+if not ok:
+    failures.append("UK twilight coverage colour")
+
+qr = """
+PREFIX scen: <%s>
+SELECT (COUNT(DISTINCT ?c) AS ?n) WHERE {
+  ?o a scen:CoverageObservation ; scen:concernsConcept ?c ;
+     scen:representedInReference true .
+}""" % NS
+n_ref = [int(r[0]) for r in g.query(qr)][0]
+print(f"  reference catalogue represents {n_ref} of {len(ALL_LIGHT)} ambient-light conditions")
 
 print()
 if failures:
