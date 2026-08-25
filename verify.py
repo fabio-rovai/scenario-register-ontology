@@ -19,6 +19,9 @@ DATA = os.path.join(HERE, "data")
 NS = "https://gov.tesseract.academy/def/scenario#"
 
 failures = []
+CACHE = os.path.join(DATA, "census.json")
+HAVE_CSV = os.path.exists(os.path.join(
+    DATA, "dft-road-casualty-statistics-collision-last-5-years.csv"))
 
 
 def check(name, a, b, tol=0):
@@ -29,29 +32,44 @@ def check(name, a, b, tol=0):
 
 
 # ---------------------------------------------------------------- Path A: CSV
-uk_light = collections.Counter()
-n_uk = 0
-with open(os.path.join(DATA, "dft-road-casualty-statistics-collision-last-5-years.csv"),
-          encoding="utf-8", errors="replace") as fh:
-    for row in csv.DictReader(fh):
-        n_uk += 1
-        uk_light[row["light_conditions"].strip()] += 1
+# Locally this reads the source CSVs. In CI the CSVs are absent (they are
+# regenerable, not committed), so it falls back to the committed census cache.
+# The cache validates the EMITTER, not the census step; the full source-to-SPARQL
+# run is what happens locally and is what the build report quotes.
+if HAVE_CSV:
+    uk_light = collections.Counter()
+    n_uk = 0
+    with open(os.path.join(DATA, "dft-road-casualty-statistics-collision-last-5-years.csv"),
+              encoding="utf-8", errors="replace") as fh:
+        for row in csv.DictReader(fh):
+            n_uk += 1
+            uk_light[row["light_conditions"].strip()] += 1
 
-fr_lum = collections.Counter()
-fr_atm = collections.Counter()
-n_fr = 0
-with open(os.path.join(DATA, "FR_Caract_2024.csv"), encoding="utf-8") as fh:
-    for row in csv.DictReader(fh, delimiter=";"):
-        n_fr += 1
-        fr_lum[row["lum"].strip()] += 1
-        fr_atm[row["atm"].strip()] += 1
+    fr_lum = collections.Counter()
+    fr_atm = collections.Counter()
+    n_fr = 0
+    with open(os.path.join(DATA, "FR_Caract_2024.csv"), encoding="utf-8") as fh:
+        for row in csv.DictReader(fh, delimiter=";"):
+            n_fr += 1
+            fr_lum[row["lum"].strip()] += 1
+            fr_atm[row["atm"].strip()] += 1
 
-be_light = collections.Counter()
-n_be = 0
-with open(os.path.join(DATA, "OPENDATA_MAP_2017-2024.txt"), encoding="utf-8-sig") as fh:
-    for row in csv.DictReader(fh, delimiter="|"):
-        n_be += 1
-        be_light[row["CD_LIGHT_CONDITION"].strip()] += 1
+    be_light = collections.Counter()
+    n_be = 0
+    with open(os.path.join(DATA, "OPENDATA_MAP_2017-2024.txt"), encoding="utf-8-sig") as fh:
+        for row in csv.DictReader(fh, delimiter="|"):
+            n_be += 1
+            be_light[row["CD_LIGHT_CONDITION"].strip()] += 1
+    print("path A: source CSVs\n")
+else:
+    import json as _json
+    c = _json.load(open(CACHE))
+    uk_light = collections.Counter(c["stats19-2024"]["fields"]["light_conditions"])
+    fr_lum = collections.Counter(c["baac-2024"]["fields"]["lum"])
+    fr_atm = collections.Counter(c["baac-2024"]["fields"]["atm"])
+    be_light = collections.Counter(c["statbel-2017"]["fields"]["CD_LIGHT_CONDITION"])
+    n_uk, n_fr, n_be = c["stats19-2024"]["n"], c["baac-2024"]["n"], c["statbel-2017"]["n"]
+    print("path A: committed census cache (CSVs absent)\n")
 
 # ------------------------------------------------------------- Path B: SPARQL
 g = Graph()

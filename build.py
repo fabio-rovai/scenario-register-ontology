@@ -454,9 +454,16 @@ scen:InexpressibleNeedsReasonShape a sh:NodeShape ; sh:targetClass scen:Expressi
 def main():
     os.makedirs(os.path.join(HERE, "ontology"), exist_ok=True)
     os.makedirs(os.path.join(HERE, "shapes"), exist_ok=True)
-    print("censusing full population ...")
-    cen = census()
-    json.dump(cen, open(os.path.join(DATA, "census.json"), "w"), indent=1)
+    cache = os.path.join(DATA, "census.json")
+    have_csv = os.path.exists(os.path.join(
+        DATA, "dft-road-casualty-statistics-collision-last-5-years.csv"))
+    if have_csv:
+        print("censusing full population from source CSVs ...")
+        cen = census()
+        json.dump(cen, open(cache, "w"), indent=1)
+    else:
+        print("source CSVs absent; rebuilding from committed census cache ...")
+        cen = json.load(open(cache))
     for sid, d in cen.items():
         print(f"  {sid:14s} n={d['n']:>9,}  fields={list(d['fields'])}")
     files = {
